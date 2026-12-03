@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>иди нахуй</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap&subset=cyrillic">
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #f8c8d8;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Marck Script", "Segoe Script", "Brush Script MT", cursive;
+    overflow: hidden;
+  }
+  h1 {
+    margin: 0; padding: 0 16px; text-align: center;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 12vw, 8rem);
+    color: #ffeef4;
+    text-shadow: 0 2px 12px rgba(214, 90, 140, .35);
+    min-height: 1.2em;
+  }
+  .cursor {
+    display: inline-block; width: .06em; height: .9em;
+    background: #ffeef4; margin-left: .08em; vertical-align: -.1em;
+    animation: blink .8s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+  <h1><span id="t"></span><span class="cursor"></span></h1>
+<script>
+  const text = "иди нахуй";
+  const el = document.getElementById("t");
+  let i = 0, deleting = false;
+  function tick() {
+    if (!deleting) {
+      i++;
+      el.textContent = text.slice(0, i);
+      if (i === text.length) { deleting = true; return setTimeout(tick, 1800); }
+      return setTimeout(tick, 120 + Math.random() * 100);
+    }
+    i--;
+    el.textContent = text.slice(0, i);
+    if (i === 0) { deleting = false; return setTimeout(tick, 600); }
+    setTimeout(tick, 60);
+  }
+  tick();
+</script>
+</body>
+</html>
